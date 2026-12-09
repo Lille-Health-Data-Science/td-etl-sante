@@ -161,7 +161,8 @@ Un cas par binôme, correction collective. Les données des cas sont projetées 
 
 ## Rendu
 
-Dossier zippé ou dépôt Git en fin de séance, **sans le dossier `data/`** :
+Dossier zippé ou dépôt Git en fin de séance, **sans le dossier `data/`**. Si vous partez de
+**Use this template**, créez votre dépôt en **Private** et ajoutez l'enseignant en collaborateur.
 
 - [ ] `spec_etl_a_completer.md` rempli
 - [ ] les fichiers Python des parties 1 à 3, qui s'exécutent sans erreur
