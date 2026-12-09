@@ -55,6 +55,9 @@ if __name__ == "__main__":
     for dossier in sorted(Path("data_test").iterdir()):
         for fichier in dossier.glob("*.csv"):
             hist = historiser_batch(pd.read_csv(fichier, dtype={"id_post": str}), hist, dossier.name)
+            if hist is None:
+                raise SystemExit("[À FAIRE] historiser_batch() ne renvoie rien : complétez-la "
+                                 "(elle doit renvoyer l'historique mis à jour).")
     hist["is_current"] = hist["is_current"].astype(bool)
     Path("output").mkdir(exist_ok=True)
     hist.to_csv("output/posts_historises.csv", index=False)
