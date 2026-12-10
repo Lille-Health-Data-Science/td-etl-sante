@@ -23,7 +23,8 @@ python verifier_environnement.py
 **Sans rien installer** : bouton **Code › Codespaces › Create codespace on main**. L'environnement
 (Python 3.12, pandas) s'installe tout seul et `verifier_environnement.py` s'exécute à l'ouverture.
 
-Travaillez en binôme, un poste par binôme. Lancez toujours les scripts depuis le dossier de la partie
+Le TD se fait entièrement en ligne : sujet, données et code sont dans ce dépôt. Travaillez en binôme (un écran
+partagé, l'autre relit et note la spécification). Lancez toujours les scripts depuis le dossier de la partie
 (`cd partie1-2_etl`) : les chemins sont relatifs (`../data`).
 
 | Dossier | Contenu |
@@ -32,6 +33,7 @@ Travaillez en binôme, un poste par binôme. Lancez toujours les scripts depuis 
 | `partie1-2_etl/` | squelette du pipeline, jeu de test minimal, gabarit de spécification |
 | `partie3_suivi/` | squelette du rapport d'exécution HTML |
 | `partie4_historisation/` | squelette SCD type 2 et son jeu de test |
+| `partie5_modelisation/` | trois cas de modélisation à coder, avec leurs données |
 
 ## Objectifs et lien avec le cours
 
@@ -54,7 +56,7 @@ Travaillez en binôme, un poste par binôme. Lancez toujours les scripts depuis 
 | Pause | 10 min |
 | Partie 3 – Tracer | 35 min |
 | Partie 4 – Historiser | 35 min |
-| Partie 5 – Modéliser (sur papier, correction collective) | 15 min |
+| Partie 5 – Modéliser (en Python, correction collective) | 15 min |
 
 Les parties 1 à 3 forment le socle : ne passez à la suivante qu'une fois les valeurs de contrôle retrouvées.
 
@@ -151,13 +153,19 @@ savoir combien de commentaires avait un post à n'importe quelle date.
 
 Question de réflexion : sur les vraies données, aucun post ne change entre deux extractions. Que vaut un SCD2 ici ?
 
-## Partie 5 – Modéliser sur papier (15 min)
+## Partie 5 – Modéliser (15 min)
 
-Un cas par binôme, correction collective. Les données des cas sont projetées en séance.
+Dossier : `partie5_modelisation/`. Un cas par binôme (cas = numéro du binôme modulo 3, plus 1), les plus
+rapides font les trois. Chaque script lit ses données dans `data/`, dit ce qu'il reste à compléter et
+vérifie le résultat. Correction collective en fin de séance.
 
-1. **Alimenter une dimension** : insérer de nouveaux médicaments sans doublon et sans modifier les identifiants existants.
-2. **Aligner des codes** : relier des codes d'actes locaux à un référentiel international ; que faire d'un code inconnu ?
-3. **Calculer une feature** : réhospitalisation à 30 jours, une valeur par séjour (pandas `shift` ou SQL `LEAD`).
+1. **Alimenter une dimension** (`cas1_dimension.py`) : insérer les nouveaux médicaments du flux sans doublon et
+   sans modifier les identifiants existants. Quel identifiant reçoivent Med E et Med F ?
+2. **Aligner des codes** (`cas2_transcodage.py`) : compléter `data/transcodage_a_completer.csv`, puis relier les
+   codes d'actes locaux au référentiel. Le flux du lendemain contient un code inconnu : il ne doit pas faire
+   planter l'ETL (chargé avec `id_ref = 0` et signalé en WARN).
+3. **Calculer une feature** (`cas3_feature.py`) : réhospitalisation à 30 jours, une valeur par séjour
+   (`groupby` + `shift`). Dans quelle couche de l'architecture du cours range-t-on cette variable ?
 
 ## Rendu
 
@@ -169,7 +177,7 @@ Dossier zippé ou dépôt Git en fin de séance, **sans le dossier `data/`**. Si
 - [ ] `output/chargement.csv`, `output/historique_chargement.csv` et `log/etl.log` (8 dates + une exécution en erreur)
 - [ ] le rapport HTML, s'il est terminé
 - [ ] `historisation.py` et `output/posts_historises.csv`
-- [ ] votre réponse au cas de la partie 5
+- [ ] le script de votre cas de la partie 5, qui s'exécute sans erreur
 
 | Critère | Poids |
 |---|---|
